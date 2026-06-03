@@ -1,0 +1,37 @@
+<%= form_with(model: movie) do |form| %>
+  <div>
+    <%= form.label :title %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :genre %><br>
+    <%= form.select :genre, Genre.pluck(:name) %>
+  </div>
+
+  <div>
+    <%= form.label :director %><br>
+    <%= form.text_field :director %>
+  </div>
+
+  <div>
+    <%= form.label :release_date %><br>
+    <%= form.date_field :release_date %>
+  </div>
+
+  <div>
+    <%= form.label :rating %><br>
+    <%= form.number_field :rating, step: 0.1 %>
+  </div>
+
+  <div>
+    <%= form.label :status %><br>
+    <%= form.select :status, Movie.statuses.keys %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

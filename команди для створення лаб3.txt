@@ -1,0 +1,52 @@
+Створення Rails-проєкту
+rails new movie_catalog --database=postgresql
+
+Перехід у папку проєкту
+cd "C:\Ruby on Rails\lab3\movie_catalog"
+
+Створення бази даних
+rails db:create
+Створює бази:
+
+movie_catalog_development
+movie_catalog_test
+
+Генерація scaffold для Genre
+rails generate scaffold Genre name:string
+Автоматично створює:
+
+модель Genre
+контролер
+views
+маршрути
+CRUD
+міграцію
+
+Виконання міграцій
+rails db:migrate
+Створює таблиці у PostgreSQL.
+
+Генерація моделі Movie
+rails generate model Movie title:string genre:string director:string release_date:date rating:float status:integer
+Створює:
+
+модель Movie
+міграцію таблиці movies
+
+Повторна міграція
+rails db:migrate
+Створює таблицю movies.
+
+Генерація контролера Movies
+rails generate controller Movies
+Створює:
+
+movies_controller.rb
+папку views/movies
+helper
+test
+
+Запуск Rails-сервера
+rails server
+Запускає локальний сервер Rails.
+

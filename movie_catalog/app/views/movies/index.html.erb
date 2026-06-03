@@ -1,0 +1,26 @@
+<h1>Movies</h1>
+
+<%= link_to "New Movie", new_movie_path %>
+<br><br>
+
+<%= link_to "Watched Movies", watched_movies_path %>
+
+<hr>
+
+<% @movies.each do |movie| %>
+  <h3><%= movie.title %></h3>
+
+  <p>
+    Genre: <%= movie.genre %><br>
+    Director: <%= movie.director %><br>
+    Rating: <%= movie.rating %><br>
+    Status: <%= movie.status %>
+  </p>
+
+  <%= link_to "Show", movie_path(movie) %>
+  <%= link_to "Edit", edit_movie_path(movie) %>
+  <%= link_to "Delete", movie_path(movie),
+      data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+
+  <hr>
+<% end %>

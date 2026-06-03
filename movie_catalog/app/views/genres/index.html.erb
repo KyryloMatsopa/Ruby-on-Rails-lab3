@@ -1,0 +1,17 @@
+<h1>Genres</h1>
+
+<% @genres.each do |genre| %>
+  <div>
+    <strong><%= genre.name %></strong>
+
+    <%= link_to "Show", genre %>
+    <%= link_to "Edit", edit_genre_path(genre) %>
+    <%= link_to "Delete", genre,
+        method: :delete,
+        data: { confirm: "Are you sure?" } %>
+  </div>
+
+  <br>
+<% end %>
+
+<%= link_to "New genre", new_genre_path %>
